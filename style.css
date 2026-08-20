@@ -1,0 +1,374 @@
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color: #1f2430;
+  background: #f7f6f3;
+}
+
+#app {
+  display: flex;
+  height: 100vh;
+  height: 100dvh;
+  width: 100vw;
+}
+
+#sidebarHandle {
+  display: none;
+}
+
+#sidebar {
+  width: 360px;
+  min-width: 360px;
+  overflow-y: auto;
+  background: #fff;
+  border-right: 1px solid #e3e0d8;
+  padding: 20px;
+}
+
+#sidebar h1 {
+  font-size: 20px;
+  margin: 0 0 12px 0;
+  flex: 1;
+}
+
+#sidebar header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+#sidebar h2 {
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #6b6558;
+  margin: 0 0 8px 0;
+}
+
+section {
+  margin-bottom: 22px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid #eeece5;
+}
+
+button, #importLabel {
+  cursor: pointer;
+  background: #d1622f;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 7px 12px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+button:hover, #importLabel:hover {
+  background: #b6501f;
+}
+
+#exportBtn, #importLabel {
+  background: #e9e5db;
+  color: #3a362c;
+  font-size: 12px;
+  padding: 6px 10px;
+}
+
+#exportBtn:hover, #importLabel:hover {
+  background: #ddd8ca;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+input[type=text], select {
+  padding: 8px 10px;
+  border: 1px solid #d8d4c8;
+  border-radius: 6px;
+  font-size: 13px;
+  width: 100%;
+}
+
+#airbnbDisplay {
+  background: #fbf3ea;
+  border: 1px solid #f0dcc4;
+  border-radius: 6px;
+  padding: 10px;
+  margin-bottom: 10px;
+  font-size: 13px;
+}
+
+#airbnbDisplay.empty {
+  color: #918c7c;
+  background: #f4f2ec;
+  border-color: #e9e5d9;
+}
+
+#dayTabList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.day-tab {
+  background: #f0ede4;
+  color: #3a362c;
+  border: 1px solid #e0dccf;
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.day-tab.active {
+  background: #2f6f4e;
+  border-color: #2f6f4e;
+  color: #fff;
+}
+
+.day-tab .remove-day {
+  margin-left: 6px;
+  opacity: 0.6;
+  font-weight: 400;
+}
+
+.day-tab .remove-day:hover {
+  opacity: 1;
+}
+
+#addDayBtn {
+  background: #e9e5db;
+  color: #3a362c;
+  font-size: 12px;
+  padding: 6px 10px;
+}
+
+#stopFormStatus {
+  font-size: 12px;
+  margin-top: 6px;
+  color: #6b6558;
+  min-height: 16px;
+}
+
+#stopFormStatus.error { color: #b0392b; }
+#stopFormStatus.success { color: #2f6f4e; }
+
+#stopList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.stop-item {
+  background: #faf9f6;
+  border: 1px solid #eae7dd;
+  border-radius: 8px;
+  padding: 10px;
+}
+
+.stop-item .stop-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.stop-item .stop-name {
+  font-weight: 700;
+  font-size: 13.5px;
+}
+
+.stop-item .stop-meta {
+  font-size: 11.5px;
+  color: #857f6f;
+  margin-top: 2px;
+}
+
+.stop-item .stop-notes {
+  font-size: 12px;
+  color: #4c4838;
+  margin-top: 4px;
+}
+
+.stop-item .stop-day-pill {
+  font-size: 10px;
+  background: #e9e5db;
+  border-radius: 999px;
+  padding: 2px 8px;
+  color: #4c4838;
+  white-space: nowrap;
+}
+
+.stop-actions {
+  display: flex;
+  gap: 4px;
+  margin-top: 8px;
+}
+
+.stop-actions button {
+  background: #eee9dd;
+  color: #3a362c;
+  font-size: 11px;
+  padding: 4px 8px;
+}
+
+.stop-actions button.delete {
+  background: #f6e0da;
+  color: #a13a24;
+}
+
+.stop-actions button:hover {
+  filter: brightness(0.95);
+}
+
+#mapContainer {
+  flex: 1;
+  position: relative;
+}
+
+#map {
+  height: 100%;
+  width: 100%;
+}
+
+#basemapControl {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 1000;
+  background: #fff;
+  border-radius: 6px;
+  box-shadow: 0 1px 5px rgba(0,0,0,0.4);
+}
+
+#basemapSelect {
+  border: none;
+  background: transparent;
+  padding: 8px 10px;
+  font-size: 13px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.leaflet-div-icon.airbnb-icon,
+.leaflet-div-icon.stop-icon {
+  background: transparent;
+  border: none;
+  width: 26px !important;
+  height: 26px !important;
+}
+
+.pin-shape {
+  width: 100%;
+  height: 100%;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  border: 2px solid #fff;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pin-shape span {
+  transform: rotate(45deg);
+  color: #fff;
+  display: flex;
+}
+
+.stop-icon .pin-shape span {
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.airbnb-icon .pin-shape svg {
+  width: 14px;
+  height: 14px;
+}
+
+.popup-map-links {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.popup-map-links a {
+  flex: 1;
+  text-align: center;
+  background: #f0ede4;
+  color: #3a362c;
+  border: 1px solid #e0dccf;
+  border-radius: 5px;
+  padding: 4px 8px;
+  font-size: 11.5px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.popup-map-links a:hover {
+  background: #e3ded0;
+}
+
+/* ---------- Mobile layout ---------- */
+@media (max-width: 768px) {
+  #app {
+    flex-direction: column;
+  }
+
+  #mapContainer {
+    order: 1;
+    height: 100%;
+  }
+
+  #sidebar {
+    order: 2;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    min-width: 0;
+    max-height: 46vh;
+    border-right: none;
+    border-top: 1px solid #e3e0d8;
+    border-radius: 16px 16px 0 0;
+    box-shadow: 0 -4px 16px rgba(0,0,0,0.18);
+    transition: max-height 0.25s ease;
+    padding: 10px 16px 16px;
+    padding-bottom: max(16px, env(safe-area-inset-bottom));
+    z-index: 900;
+  }
+
+  #sidebar.expanded {
+    max-height: 82vh;
+  }
+
+  #sidebarHandle {
+    display: block;
+    width: 40px;
+    height: 5px;
+    background: #d8d4c8;
+    border-radius: 999px;
+    margin: 0 auto 10px auto;
+    cursor: pointer;
+  }
+
+  #basemapControl {
+    top: max(10px, env(safe-area-inset-top));
+  }
+
+  input[type=text], input[type=date], select {
+    font-size: 16px;
+  }
+}

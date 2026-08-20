@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Chicago Trip">
+<title>Chicago Trip Map</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+
+<div id="app">
+  <aside id="sidebar">
+    <div id="sidebarHandle" aria-hidden="true"></div>
+    <header>
+      <h1>Chicago Trip</h1>
+      <button id="exportBtn" title="Download a backup of your itinerary">Export</button>
+      <label id="importLabel" title="Load a previously exported itinerary">
+        Import
+        <input type="file" id="importInput" accept="application/json" hidden>
+      </label>
+    </header>
+
+    <section id="airbnbSection">
+      <h2>🏠 Airbnb</h2>
+      <div id="airbnbDisplay" class="empty">No Airbnb address set yet.</div>
+      <form id="airbnbForm">
+        <input type="text" id="airbnbAddress" placeholder="Airbnb address" required>
+        <button type="submit">Set</button>
+      </form>
+    </section>
+
+    <section id="dayTabs">
+      <h2>Days</h2>
+      <div id="dayTabList"></div>
+      <form id="addDayForm">
+        <input type="date" id="newDayDate" required>
+        <button type="submit">+ Add Day</button>
+      </form>
+    </section>
+
+    <section id="addStopSection">
+      <h2>Add a Stop</h2>
+      <form id="stopForm">
+        <input type="text" id="stopName" placeholder="Place name (e.g. Millennium Park)" required>
+        <input type="text" id="stopAddress" placeholder="Address or landmark" required>
+        <select id="stopDay" required></select>
+        <input type="text" id="stopTime" placeholder="Time (optional, e.g. 2:00 PM)">
+        <input type="text" id="stopNotes" placeholder="Notes (optional)">
+        <button type="submit">Add Stop</button>
+      </form>
+      <div id="stopFormStatus"></div>
+    </section>
+
+    <section id="stopListSection">
+      <h2 id="stopListTitle">All Stops</h2>
+      <ol id="stopList"></ol>
+    </section>
+  </aside>
+
+  <main id="mapContainer">
+    <div id="map"></div>
+    <div id="basemapControl">
+      <select id="basemapSelect">
+        <option value="voyager">Voyager</option>
+        <option value="positron">Light</option>
+        <option value="dark">Dark</option>
+        <option value="osm">Classic OSM</option>
+      </select>
+    </div>
+  </main>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="app.js?v=1"></script>
+</body>
+</html>
